@@ -1,0 +1,11 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "not_operator_with_successor_space": false,
+        "phpdoc_line_span": {
+            "other": "multi",
+            "trait_import": "multi"
+        },
+        "unary_operator_spaces": true
+    }
+}
