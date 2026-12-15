@@ -9,6 +9,11 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 . .\php-env.ps1
 
+if (!(Test-Path -LiteralPath 'public/build/manifest.json' -PathType Leaf) -and
+    !(Test-Path -LiteralPath 'public/hot' -PathType Leaf)) {
+    throw 'Build the monitor first with npm ci and npm run build.'
+}
+
 function Invoke-DemoArtisan {
     param([Parameter(ValueFromRemainingArguments = $true)] $Arguments)
     & php artisan @Arguments --no-interaction
