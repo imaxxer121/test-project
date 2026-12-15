@@ -14,6 +14,11 @@ if (!(Test-Path -LiteralPath 'public/build/manifest.json' -PathType Leaf) -and
     throw 'Build the monitor first with npm ci and npm run build.'
 }
 
+$listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+if ($listeners | Where-Object { $_.Port -eq $Port -and $_.Address.ToString() -in @('127.0.0.1', '0.0.0.0', '::') }) {
+    throw "Port $Port is already in use. Choose another port with -Port."
+}
+
 function Invoke-DemoArtisan {
     param([Parameter(ValueFromRemainingArguments = $true)] $Arguments)
     & php artisan @Arguments --no-interaction
