@@ -162,7 +162,11 @@ final class WebhookMonitoringTest extends TestCase
         $this->getJson(self::SUPPORT.'/events?status=unknown', $headers)->assertUnprocessable();
         $this->getJson(self::SUPPORT."/events/{$eventId}", $headers)->assertOk()->assertJsonPath('activity.data.0.outcome', 'accepted');
         $this->getJson(self::SUPPORT."/events/{$otherId}", $headers)->assertNotFound();
-        $this->get('/api/v1/webhooks/monitor')->assertOk()->assertSee('Webhook monitor')->assertDontSee('demo_private');
+        $this->withoutVite();
+        $this->get('/api/v1/webhooks/monitor')->assertOk()
+            ->assertSee('Webhook monitor · Test Company')
+            ->assertSee('id="monitor-routes"', false)
+            ->assertDontSee('demo_private');
     }
 
     /**

@@ -15,6 +15,16 @@ final class MonitorSessionTest extends TestCase
     use RefreshDatabase;
 
     /**
+     * Give the encrypted browser session a fresh key in a clean checkout.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['app.key' => 'base64:'.base64_encode(random_bytes(32))]);
+    }
+
+    /**
      * Restore across separate requests, rotate the secret, then invalidate both sessions.
      */
     public function test_reload_refreshes_the_monitor_until_logout(): void
